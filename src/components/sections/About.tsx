@@ -1,24 +1,14 @@
 "use client";
 import { motion } from "framer-motion";
+import { ProfileTerminal } from "@/components/sections/ProfileTerminal";
 import { FadeInView } from "@/components/animations/FadeInView";
 import { GlowEffect } from "@/components/ui/GlowEffect";
-import { SITE_CONFIG } from "@/lib/constants";
 
 const stats = [
   { value: "1+", label: "Year at Infosys", suffix: "" },
   { value: "3", label: "Production Projects", suffix: "" },
   { value: "10+", label: "AI Technologies", suffix: "" },
   { value: "95", label: "Peak Model Accuracy", suffix: "%" },
-];
-
-const terminalLines = [
-  { prompt: "$ ", cmd: "whoami", delay: 0.2 },
-  { output: "> Praneeth N — AI/ML Engineer @ Infosys", delay: 0.5 },
-  { prompt: "$ ", cmd: "cat focus.txt", delay: 0.9 },
-  { output: "> Agentic AI · LLM Workflows · RAG Pipelines", delay: 1.2 },
-  { output: "> Multi-Agent Systems · FastAPI · AWS", delay: 1.5 },
-  { prompt: "$ ", cmd: "cat status.txt", delay: 1.9 },
-  { output: "> 🟢 Available for AI Engineering roles", delay: 2.2 },
 ];
 
 export function About() {
@@ -74,44 +64,7 @@ export function About() {
 
           {/* Right — Terminal */}
           <FadeInView direction="right" delay={0.15}>
-            <div className="glass rounded-xl overflow-hidden border border-[var(--color-primary)]/20 shadow-[0_0_40px_rgba(108,99,255,0.08)]">
-              {/* Terminal title bar */}
-              <div className="flex items-center gap-2 px-4 py-3 bg-white/[0.03] border-b border-white/[0.06]">
-                <span className="h-3 w-3 rounded-full bg-red-500/70" />
-                <span className="h-3 w-3 rounded-full bg-yellow-500/70" />
-                <span className="h-3 w-3 rounded-full bg-green-500/70" />
-                <span className="ml-3 text-xs font-mono text-[var(--color-text-dim)]">
-                  praneeth@ai-lab ~ zsh
-                </span>
-              </div>
-              {/* Terminal body */}
-              <div className="p-7 font-mono text-sm space-y-2 min-h-[280px]">
-                {terminalLines.map((line, i) => (
-                  <motion.div
-                    key={i}
-                    initial={{ opacity: 0, x: -8 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: line.delay, duration: 0.3 }}
-                  >
-                    {"prompt" in line ? (
-                      <p>
-                        <span className="text-[var(--color-primary)]">{line.prompt}</span>
-                        <span className="text-[var(--color-text)]">{line.cmd}</span>
-                      </p>
-                    ) : (
-                      <p className="text-[var(--color-success)] pl-2">{line.output}</p>
-                    )}
-                  </motion.div>
-                ))}
-                {/* Blinking cursor */}
-                <motion.span
-                  animate={{ opacity: [1, 0, 1] }}
-                  transition={{ duration: 1, repeat: Infinity }}
-                  className="inline-block w-2 h-4 bg-[var(--color-primary)] ml-1 align-middle"
-                />
-              </div>
-            </div>
+            <ProfileTerminal />
           </FadeInView>
         </div>
 

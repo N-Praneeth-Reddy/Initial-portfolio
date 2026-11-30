@@ -22,16 +22,10 @@ export interface Experience {
   current?: boolean;
 }
 
-export interface Skill {
-  name: string;
-  icon?: string;
-  level: number; // 1-5
-}
-
 export interface SkillCategory {
   category: string;
-  icon: string;
-  skills: Skill[];
+  tasks: string;
+  skills: string[];
 }
 
 export interface NavLink {

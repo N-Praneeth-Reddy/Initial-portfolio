@@ -21,12 +21,12 @@ export function Footer() {
             {SITE_CONFIG.name}
           </span>
           <span className="text-sm text-[var(--color-text-dim)]">
-            Crafted with precision — Next.js + Framer Motion
+            {SITE_CONFIG.title}
           </span>
         </div>
 
         {/* Nav */}
-        <nav className="flex items-center gap-5">
+        <nav aria-label="Footer" className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}

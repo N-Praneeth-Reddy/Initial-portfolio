@@ -1,41 +1,47 @@
-import { NextRequest, NextResponse } from "next/server";
+﻿import { NextRequest, NextResponse } from "next/server";
+import { SITE_CONFIG } from "@/lib/constants";
+
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export async function POST(req: NextRequest) {
+  const body: unknown = await req.json().catch(() => null);
+
+  if (!body || typeof body !== "object") {
+    return NextResponse.json({ error: "Invalid request." }, { status: 400 });
+  }
+
+  const fields = body as Record<string, unknown>;
+  const name = typeof fields.name === "string" ? fields.name.trim() : "";
+  const email = typeof fields.email === "string" ? fields.email.trim() : "";
+  const message = typeof fields.message === "string" ? fields.message.trim() : "";
+
+  if (!name || name.length > 100 || email.length > 254 || !emailPattern.test(email) || !message || message.length > 5000) {
+    return NextResponse.json({ error: "Enter a valid name, email, and message." }, { status: 400 });
+  }
+
+  const apiKey = process.env.RESEND_API_KEY;
+  const from = process.env.CONTACT_FROM_EMAIL;
+  if (!apiKey || !from) {
+    return NextResponse.json({ error: "Please email me directly." }, { status: 503 });
+  }
+
   try {
-    const body = await req.json();
-    const { name, email, message } = body;
+    const { Resend } = await import("resend");
+    const resend = new Resend(apiKey);
+    const result = await resend.emails.send({
+      from,
+      to: process.env.CONTACT_EMAIL || SITE_CONFIG.email,
+      replyTo: email,
+      subject: "New portfolio message",
+      text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
+    });
 
-    if (!name || !email || !message) {
-      return NextResponse.json(
-        { error: "All fields are required." },
-        { status: 400 }
-      );
-    }
-
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      return NextResponse.json(
-        { error: "Invalid email address." },
-        { status: 400 }
-      );
-    }
-
-    // ── Resend integration (add RESEND_API_KEY to .env.local to activate) ──
-    if (process.env.RESEND_API_KEY) {
-      const { Resend } = await import("resend");
-      const resend = new Resend(process.env.RESEND_API_KEY);
-      await resend.emails.send({
-        from: "Portfolio Contact <onboarding@resend.dev>",
-        to: "n.praneeth.kr@gmail.com",
-        subject: `Portfolio message from ${name}`,
-        text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
-      });
-    } else {
-      // Dev mode — log to console
-      console.log("[Contact Form]", { name, email, message });
+    if (result.error) {
+      return NextResponse.json({ error: "Message delivery failed." }, { status: 502 });
     }
 
     return NextResponse.json({ success: true });
   } catch {
-    return NextResponse.json({ error: "Server error." }, { status: 500 });
+    return NextResponse.json({ error: "Message delivery failed." }, { status: 502 });
   }
 }

@@ -1,21 +1,20 @@
 "use client";
-import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { motion } from "framer-motion";
 import { MapPin, Calendar, CheckCircle2 } from "lucide-react";
 import { FadeInView } from "@/components/animations/FadeInView";
 import { experiences } from "@/lib/data/experience";
 
 export function Experience() {
-  const sectionRef = useRef(null);
-  const inView = useInView(sectionRef, { once: true, margin: "-100px" });
-
   return (
-    <section id="experience" className="relative py-24 md:py-36" ref={sectionRef}>
+    <section id="experience" className="relative py-24 md:py-36">
       <div className="section-container section-container--md">
         {/* Header */}
         <FadeInView className="mb-16 text-center">
-          <span className="section-label">04 / Experience</span>
-          <h2 className="section-heading">Work Timeline</h2>
+          <h2 className="section-heading">Experience</h2>
+          <p className="mx-auto mt-3 max-w-xl text-[var(--color-text-muted)]">
+            I graduated from SRM University in 2025 and work in Hyderabad. I&apos;m interested in
+            building AI workflows that people can inspect and use in their day-to-day work.
+          </p>
         </FadeInView>
 
         {/* Timeline */}

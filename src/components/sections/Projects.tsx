@@ -1,6 +1,6 @@
 "use client";
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { motion } from "framer-motion";
 import { Github, ExternalLink, X, ArrowUpRight } from "lucide-react";
 import { FadeInView } from "@/components/animations/FadeInView";
 import { Badge } from "@/components/ui/Badge";
@@ -22,8 +22,7 @@ function ProjectCard({
       <motion.div
         whileHover={{ y: -8 }}
         transition={{ type: "spring", stiffness: 260, damping: 22 }}
-        onClick={() => onOpen(project)}
-        className="glass project-card rounded-2xl overflow-hidden cursor-pointer group h-full flex flex-col"
+        className="glass project-card rounded-2xl overflow-hidden group h-full flex flex-col"
       >
         {/* Gradient accent strip */}
         <div
@@ -35,13 +34,6 @@ function ProjectCard({
               : "project-strip-2"
           }`}
         />
-        <div className="project-card-meta flex items-center justify-between">
-          <span className="text-sm font-mono uppercase tracking-widest text-[var(--color-text-dim)]">
-            Project 0{index + 1}
-          </span>
-          <span className="text-2xl">{index === 0 ? "🤖" : index === 1 ? "📊" : "🚦"}</span>
-        </div>
-
         {/* Content */}
         <div className="project-card-body">
           <h3 className="font-bold text-[var(--color-text)] text-xl mb-4 group-hover:text-[var(--color-primary)] transition-colors duration-200 leading-snug">
@@ -71,13 +63,20 @@ function ProjectCard({
           </div>
 
           {/* Links */}
-          <div className="project-card-links flex items-center gap-6 border-t border-white/[0.08]">
+          <div className="project-card-links flex flex-wrap items-center gap-4 border-t border-white/[0.08]">
+            <button
+              type="button"
+              onClick={() => onOpen(project)}
+              aria-label={`View details for ${project.title}`}
+              className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[var(--color-text)] hover:text-[var(--color-secondary)]"
+            >
+              View details <ArrowUpRight size={16} aria-hidden="true" />
+            </button>
             {project.github && (
               <a
                 href={project.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={(e) => e.stopPropagation()}
                 className="flex items-center gap-1.5 text-xs text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors"
               >
                 <Github size={13} /> GitHub
@@ -88,7 +87,6 @@ function ProjectCard({
                 href={project.demo}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={(e) => e.stopPropagation()}
                 className="flex items-center gap-1.5 text-xs text-[var(--color-text-muted)] hover:text-[var(--color-secondary)] transition-colors"
               >
                 <ExternalLink size={13} /> Live Demo
@@ -102,66 +100,69 @@ function ProjectCard({
 }
 
 function ProjectModal({ project, onClose }: { project: Project; onClose: () => void }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const element = dialog.current;
+    element?.showModal();
+    return () => element?.close();
+  }, []);
+
   return (
-    <AnimatePresence>
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        className="fixed inset-0 z-[800] flex items-center justify-center p-4 md:p-8"
-        onClick={onClose}
-      >
-        <div className="absolute inset-0 bg-black/80 backdrop-blur-md" />
-        <motion.div
-          initial={{ opacity: 0, scale: 0.94, y: 20 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.94, y: 20 }}
-          transition={{ type: "spring", stiffness: 260, damping: 25 }}
-          onClick={(e) => e.stopPropagation()}
-          className="relative glass rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto border border-[var(--color-primary)]/20 shadow-[0_0_80px_rgba(108,99,255,0.15)]"
-        >
-          <div className={`h-40 bg-gradient-to-br ${project.gradient} relative`}>
-            <button
-              onClick={onClose}
-              className="absolute top-4 right-4 p-2 rounded-full bg-black/40 text-white hover:bg-black/60 transition-colors"
-              aria-label="Close"
-            >
-              <X size={16} />
-            </button>
+    <dialog
+      ref={dialog}
+      aria-labelledby="project-dialog-title"
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+      className="fixed inset-0 m-auto max-h-[85dvh] w-[calc(100%_-_2rem)] max-w-2xl overflow-y-auto rounded-2xl border border-white/15 bg-[var(--color-surface)] text-[var(--color-text)] backdrop:bg-black/75"
+    >
+      <div>
+        <div className={`h-16 bg-gradient-to-br ${project.gradient} relative`}>
+          <button
+            onClick={onClose}
+            className="absolute top-4 right-4 p-2 rounded-full bg-black/40 text-white hover:bg-black/60 transition-colors"
+            aria-label="Close"
+          >
+            <X size={16} />
+          </button>
+        </div>
+        <div className="p-5 sm:p-8">
+          <h3 id="project-dialog-title" className="text-2xl font-bold text-[var(--color-text)] mb-3">
+            {project.title}
+          </h3>
+          <p className="text-[var(--color-text-muted)] leading-relaxed mb-5">
+            {project.longDescription}
+          </p>
+          <div className="mb-5 px-4 py-3 rounded-xl bg-[var(--color-primary)]/8 border border-[var(--color-primary)]/15 text-sm text-[var(--color-primary)] font-mono">
+            ⚡ Impact: {project.impact}
           </div>
-          <div className="p-8">
-            <h3 className="text-2xl font-bold text-[var(--color-text)] mb-3">
-              {project.title}
-            </h3>
-            <p className="text-[var(--color-text-muted)] leading-relaxed mb-5">
-              {project.longDescription}
-            </p>
-            <div className="mb-5 px-4 py-3 rounded-xl bg-[var(--color-primary)]/8 border border-[var(--color-primary)]/15 text-sm text-[var(--color-primary)] font-mono">
-              ⚡ Impact: {project.impact}
-            </div>
-            <div className="flex flex-wrap gap-2 mb-6">
-              {project.tags.map((tag) => (
-                <Badge key={tag} variant="primary" className="text-xs">
-                  {tag}
-                </Badge>
-              ))}
-            </div>
-            <div className="flex gap-4">
-              {project.github && (
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[var(--color-primary)] text-white text-sm font-medium hover:shadow-[0_0_20px_var(--color-primary-glow)] transition-all"
-                >
-                  <Github size={15} /> View on GitHub
-                </a>
-              )}
-            </div>
+          <div className="flex flex-wrap gap-2 mb-6">
+            {project.tags.map((tag) => (
+              <Badge key={tag} variant="primary" className="text-xs">
+                {tag}
+              </Badge>
+            ))}
           </div>
-        </motion.div>
-      </motion.div>
-    </AnimatePresence>
+          <div className="flex gap-4">
+            {project.github && (
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[var(--color-primary)] text-white text-sm font-medium hover:shadow-[0_0_20px_var(--color-primary-glow)] transition-all"
+              >
+                <Github size={15} /> View on GitHub
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+    </dialog>
   );
 }
 
@@ -179,12 +180,11 @@ export function Projects() {
       <div className="section-container relative z-10">
         {/* Header */}
         <FadeInView className="mb-16 text-center">
-          <span className="section-label">03 / Projects</span>
           <h2 className="section-heading">
-            Selected Work
+            Other Projects
           </h2>
           <p className="text-[var(--color-text-muted)] mt-4 max-w-xl mx-auto">
-            Production-grade AI systems, not academic experiments.
+            Applied machine learning in customer analytics and computer vision.
           </p>
         </FadeInView>
 

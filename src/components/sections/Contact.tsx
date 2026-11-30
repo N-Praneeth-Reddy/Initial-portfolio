@@ -32,6 +32,10 @@ function InputField({
   error?: string;
   textarea?: boolean;
 } & React.InputHTMLAttributes<HTMLInputElement | HTMLTextAreaElement>) {
+  const accessibility = {
+    "aria-invalid": Boolean(error),
+    "aria-describedby": error ? `${id}-error` : undefined,
+  };
   const inputClass = cn(
     "form-input",
     textarea && "form-input--textarea",
@@ -47,14 +51,14 @@ function InputField({
         <textarea
           id={id}
           rows={5}
-          className={inputClass}
+          className={inputClass} {...accessibility}
           {...(props as React.TextareaHTMLAttributes<HTMLTextAreaElement>)}
         />
       ) : (
-        <input id={id} className={inputClass} {...(props as React.InputHTMLAttributes<HTMLInputElement>)} />
+        <input id={id} className={inputClass} {...accessibility} {...(props as React.InputHTMLAttributes<HTMLInputElement>)} />
       )}
       {error && (
-        <span className="text-xs text-red-400 flex items-center gap-1">
+        <span id={`${id}-error`} className="text-xs text-red-400 flex items-center gap-1">
           <AlertCircle size={11} /> {error}
         </span>
       )}
@@ -97,7 +101,6 @@ export function Contact() {
       <div className="section-container section-container--narrow">
         {/* Header */}
         <FadeInView className="contact-header text-center">
-          <span className="section-label">05 / Contact</span>
           <h2 className="section-heading mb-3">Let&apos;s Build Something</h2>
           <p className="text-[var(--color-text-muted)] max-w-lg mx-auto leading-relaxed">
             Open to AI engineering roles, freelance projects, and interesting collaborations.
@@ -116,6 +119,7 @@ export function Contact() {
                 {status === "success" ? (
                   <motion.div
                     key="success"
+                    role="status"
                     initial={{ opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0 }}
@@ -145,6 +149,8 @@ export function Contact() {
                         label="Name"
                         id="name"
                         placeholder="Your name"
+                        autoComplete="name"
+                        maxLength={100}
                         error={errors.name?.message}
                         {...register("name", { required: "Name is required" })}
                       />
@@ -153,6 +159,8 @@ export function Contact() {
                         id="email"
                         type="email"
                         placeholder="your@email.com"
+                        autoComplete="email"
+                        maxLength={254}
                         error={errors.email?.message}
                         {...register("email", {
                           required: "Email is required",
@@ -164,11 +172,12 @@ export function Contact() {
                       label="Message"
                       id="message"
                       textarea
+                      maxLength={5000}
                       placeholder="Tell me about your project or opportunity..."
                       error={errors.message?.message}
                       {...register("message", {
                         required: "Message is required",
-                        minLength: { value: 20, message: "Please write at least 20 characters" },
+                        validate: (value) => Boolean(value.trim()) || "Message is required",
                       })}
                     />
 
@@ -176,6 +185,7 @@ export function Contact() {
                       <motion.p
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
+                        role="alert"
                         className="text-sm text-red-400 flex items-center gap-2"
                       >
                         <AlertCircle size={14} /> Something went wrong. Please try emailing directly.
@@ -186,7 +196,7 @@ export function Contact() {
                     <div className="contact-submit-row">
                       <a
                         href={`mailto:${SITE_CONFIG.email}`}
-                        className="text-sm text-[var(--color-text-dim)] font-mono hover:text-[var(--color-primary)] transition-colors"
+                        className="text-sm text-[var(--color-text-dim)] font-mono break-all hover:text-[var(--color-primary)] transition-colors"
                       >
                         {SITE_CONFIG.email}
                       </a>

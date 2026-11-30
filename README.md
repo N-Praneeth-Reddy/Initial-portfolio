@@ -4,10 +4,9 @@ Personal portfolio for Praneeth N, an AI/ML Engineer focused on agentic AI, LLM 
 
 ## Highlights
 
-- Responsive portfolio sections for About, Skills, Projects, Experience, and Contact.
-- Interactive neural-network background built with Three.js and React Three Fiber.
-- Smooth scrolling, section reveals, custom cursor feedback, and reduced-motion support.
-- Project detail modals with technology badges, impact metrics, GitHub links, and demos.
+- Grouped skills and day-to-day tasks across AI, machine learning, backend engineering, and cloud delivery.
+- Subtle neural-network background built with Three.js and React Three Fiber.
+- Anchor navigation, section reveals, and reduced-motion support.
 - Contact form powered by React Hook Form and the Resend API.
 
 ## Tech Stack
@@ -17,7 +16,6 @@ Personal portfolio for Praneeth N, an AI/ML Engineer focused on agentic AI, LLM 
 - Tailwind CSS 4
 - Framer Motion
 - Three.js and React Three Fiber
-- Lenis smooth scrolling
 - Lucide React icons
 
 ## Getting Started
@@ -42,10 +40,17 @@ The contact endpoint uses Resend. Create a `.env.local` file in the project root
 
 ```env
 RESEND_API_KEY=your_resend_api_key
+CONTACT_FROM_EMAIL=portfolio@your-verified-domain.example
 CONTACT_EMAIL=your_destination_email
 ```
 
-Local development can still run without these values, but contact submissions will not be delivered successfully.
+Set a sender from your verified domain. If email delivery is unavailable, the form directs visitors to the email link.
+
+## Resume Link
+
+Set `NEXT_PUBLIC_RESUME_URL` to a hosted PDF URL, or add your PDF at
+`public/resume.pdf` and set the variable to `/resume.pdf`. Without a URL,
+the hero links to the Experience section.
 
 ## Available Scripts
 
@@ -88,4 +93,4 @@ The project can be deployed to any platform that supports Next.js, including Ver
 **Praneeth N** - AI/ML Engineer, Hyderabad, India
 
 - [GitHub](https://github.com/N-Praneeth-Reddy)
-- [LinkedIn](https://www.linkedin.com/in/praneeth-reddy-936bb3262/)
+- [LinkedIn](https://www.linkedin.com/in/praneeth-r-936bb3262/)

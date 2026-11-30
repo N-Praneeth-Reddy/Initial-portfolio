@@ -18,7 +18,7 @@
   /* Text */
   --color-text:         #e8eaf6;
   --color-text-muted:   #94a3b8;
-  --color-text-dim:     #4e5e7a;
+  --color-text-dim:     #8b9bb4;
   --color-placeholder:  #64748b;
 
   /* Semantic */
@@ -26,8 +26,8 @@
   --color-warning: #fbbf24;
 
   /* ─── Typography (Major Third · base 17px) ─── */
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: system-ui, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, Consolas, monospace;
 
   --text-xs:   0.688rem;
   --text-sm:   0.875rem;
@@ -62,18 +62,10 @@
   --ease-out-quart: cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
-/* ─── Base Reset ─── */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
 html {
   font-size: 17px;
-  scroll-behavior: auto;
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -85,45 +77,6 @@ body {
   font-size: 1rem;
   line-height: 1.6;
   overflow-x: hidden;
-}
-
-.navbar-inner {
-  padding-left: 1.25rem;
-  padding-right: 1.25rem;
-  padding-top: 0.75rem;
-  padding-bottom: 0.75rem;
-}
-
-.navbar-links {
-  gap: 0.5rem;
-}
-
-.navbar-resume {
-  min-height: 2.75rem;
-  padding: 0.75rem 1rem;
-  gap: 0.5rem;
-  white-space: nowrap;
-}
-
-@media (min-width: 640px) {
-  .navbar-inner {
-    padding-left: 2rem;
-    padding-right: 2rem;
-  }
-}
-
-@media (min-width: 1024px) {
-  .navbar-inner {
-    padding-left: 3rem;
-    padding-right: 3rem;
-  }
-}
-
-@media (min-width: 1280px) {
-  .navbar-inner {
-    padding-left: 4rem;
-    padding-right: 4rem;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -262,9 +215,9 @@ section + section::after {
   }
 }
 
-/* Hide native cursor on pointer devices */
-@media (pointer: fine) {
-  html, * { cursor: none !important; }
+:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 4px;
 }
 
 /* ─── Custom Scrollbar ─── */
@@ -356,114 +309,13 @@ section + section::after {
   line-height: 1.2;
 }
 
-section.relative.py-24 {
-  padding-top: 7rem;
-  padding-bottom: 7rem;
-}
-
-@media (min-width: 768px) {
-  section.relative.py-24 {
-    padding-top: 9rem;
-    padding-bottom: 9rem;
-  }
-}
-
 main > section:not(#hero) {
-  padding-block: 6rem;
-}
-
-@media (min-width: 768px) {
-  main > section:not(#hero) {
-    padding-block: 8rem;
-  }
-}
-
-/* ══════════════════════════════════════════════
-   HERO SECTION
-══════════════════════════════════════════════ */
-
-/* Main hero name (h1) */
-.hero-name {
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
-  font-weight: 800;
-  line-height: 0.92;
-  letter-spacing: -0.04em;
-  overflow: hidden;
-}
-
-/* Availability badge */
-.hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.75rem 1.5rem;
-  border-radius: 9999px;
-  border: 1px solid rgba(124, 110, 244, 0.3);
-  background: rgba(124, 110, 244, 0.08);
-  font-size: 1rem;
-  color: var(--color-text-muted);
-  margin-bottom: 1.5rem; /* 1.5rem below badge → name heading */
-  margin-top: 1rem;      /* lift it away from section top */
-}
-
-/* Ping dot (animated ring) */
-.hero-badge__ping {
-  background: var(--color-success);
-  animation: ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
-}
-
-/* Solid dot */
-.hero-badge__dot {
-  background: var(--color-success);
-}
-
-/* Gradient accent underline bar */
-.hero-accent-bar {
-  background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
-  transform-origin: center;
-}
-
-/* Typewriter tagline container */
-.hero-tagline {
-  font-size: clamp(1.1rem, 2vw, 1.5rem);
-  min-height: 2rem;
-  color: var(--color-text-muted);
-  font-weight: 500;
-}
-
-/* Inline TypeAnimation span */
-.hero-tagline__animation {
-  display: inline-block;
-}
-
-/* Bio paragraph */
-.hero-bio {
-  font-size: clamp(1rem, 1.4vw, 1.125rem);
+  padding-block: clamp(4rem, 8vw, 7rem);
 }
 
 /* Bottom fade-to-background overlay */
 .hero-fade-bottom {
   background: linear-gradient(to bottom, transparent, var(--color-background));
-}
-
-/* Scroll indicator */
-.hero-scroll-indicator {
-  font-size: 13px;
-  letter-spacing: 0.12em;
-}
-
-.hero-cta {
-  height: 3.75rem;
-  min-height: 3.75rem;
-  padding: 0 2rem;
-}
-
-@media (max-width: 639px) {
-  .hero-cta {
-    height: 3.5rem;
-    min-height: 3.5rem;
-    padding: 0 1.25rem;
-  }
 }
 
 /* ══════════════════════════════════════════════
