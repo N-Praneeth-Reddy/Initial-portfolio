@@ -24,6 +24,7 @@ export interface Experience {
 
 export interface SkillCategory {
   category: string;
+  core?: boolean;
   tasks: string;
   skills: string[];
 }

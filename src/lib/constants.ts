@@ -7,7 +7,9 @@ export const SITE_CONFIG = {
   email: "n.praneeth.kr@gmail.com",
   github: "https://github.com/N-Praneeth-Reddy",
   linkedin: "https://www.linkedin.com/in/praneeth-r-936bb3262/",
-  resumeUrl: process.env.NEXT_PUBLIC_RESUME_URL,
+  resumeUrl:
+    process.env.NEXT_PUBLIC_RESUME_URL ||
+    "https://drive.google.com/file/d/1wLWBzJwogeYYvIQBuvdHsyAFJuRpkn5z/view?usp=sharing",
 };
 
 export const NAV_LINKS = [

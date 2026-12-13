@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { ArrowDownRight, Download } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { ProfileTerminal } from "@/components/sections/ProfileTerminal";
 import { Button } from "@/components/ui/Button";
@@ -38,9 +38,8 @@ export function Hero() {
             <Button href="#skills" size="sm">
               What I do <ArrowDownRight size={18} aria-hidden="true" />
             </Button>
-            <Button href={SITE_CONFIG.resumeUrl || "#experience"} variant="ghost" size="sm" external={Boolean(SITE_CONFIG.resumeUrl)}>
-              {SITE_CONFIG.resumeUrl && <Download size={18} aria-hidden="true" />}
-              {SITE_CONFIG.resumeUrl ? "View résumé" : "View experience"}
+            <Button href={SITE_CONFIG.resumeUrl} variant="ghost" size="sm" external>
+              View résumé <ArrowUpRight size={18} aria-hidden="true" />
             </Button>
           </div>
         </div>

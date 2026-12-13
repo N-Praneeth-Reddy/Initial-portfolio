@@ -9,9 +9,9 @@ export const experiences: Experience[] = [
     location: "Hyderabad, Telangana",
     current: true,
     bullets: [
-      "Designed multi-turn AI workflows with LangGraph and LangChain, integrating persistent memory and live LLM calls.",
-      "Built and deployed FastAPI services on AWS to support AI and retrieval workflows, using Pydantic to validate request data.",
-      "Designed modular agent workflows with validation steps, using A2A and MCP tools.",
+      "Designed multi-turn AI workflows in LangGraph and LangChain that retain conversation context across model calls.",
+      "Built and deployed FastAPI services on AWS for AI and document retrieval workflows, with Pydantic validation for incoming requests.",
+      "Designed agent workflows with explicit validation steps and integrations for agent-to-agent communication (A2A) and tool access (MCP).",
     ],
   },
   {

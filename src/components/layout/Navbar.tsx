@@ -1,7 +1,7 @@
 ﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Download, Menu, X } from "lucide-react";
+import { Linkedin, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { NAV_LINKS, SITE_CONFIG } from "@/lib/constants";
 
@@ -28,7 +28,7 @@ export function Navbar() {
         }
       }}
     >
-      <div className="mx-auto flex min-h-[4.5rem] max-w-7xl items-center gap-6 px-5 sm:px-8">
+      <div className="mx-auto flex min-h-[4.5rem] max-w-7xl items-center gap-2 px-5 sm:gap-6 sm:px-8">
         <a href="#hero" className="flex shrink-0 items-center gap-3 font-semibold" onClick={() => setMobileOpen(false)}>
           <span aria-hidden="true" className="grid size-9 place-items-center rounded-lg border border-white/15 bg-white/5 font-mono text-xs text-[var(--color-secondary)]">
             {SITE_CONFIG.initials}
@@ -42,17 +42,24 @@ export function Navbar() {
             </a>
           ))}
         </nav>
-        {SITE_CONFIG.resumeUrl && (
-          <div className="hidden lg:block">
-            <Button size="sm" variant="ghost" href={SITE_CONFIG.resumeUrl} external>
-              <Download size={16} aria-hidden="true" /> Resume
-            </Button>
-          </div>
-        )}
+        <div className="hidden lg:block">
+          <Button size="sm" variant="ghost" href={SITE_CONFIG.resumeUrl} external>
+            Résumé
+          </Button>
+        </div>
+        <a
+          href={SITE_CONFIG.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="ml-auto inline-flex min-h-11 shrink-0 items-center gap-2 rounded-lg px-2 text-sm text-[var(--color-text-muted)] hover:text-white lg:ml-0"
+        >
+          <Linkedin size={19} aria-hidden="true" />
+          <span className="sr-only lg:not-sr-only">LinkedIn</span>
+        </a>
         <button
           ref={menuToggle}
           type="button"
-          className="ml-auto grid size-11 place-items-center rounded-lg border border-white/10 lg:hidden"
+          className="grid size-11 shrink-0 place-items-center rounded-lg border border-white/10 lg:hidden"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
@@ -72,11 +79,9 @@ export function Navbar() {
             {link.label}
           </a>
         ))}
-        {SITE_CONFIG.resumeUrl && (
-          <a href={SITE_CONFIG.resumeUrl} target="_blank" rel="noopener noreferrer" className="block rounded-lg py-2.5 hover:text-[var(--color-secondary)]">
-            Resume
-          </a>
-        )}
+        <a href={SITE_CONFIG.resumeUrl} target="_blank" rel="noopener noreferrer" onClick={() => setMobileOpen(false)} className="block rounded-lg py-2.5 hover:text-[var(--color-secondary)]">
+          Résumé
+        </a>
       </nav>
     </header>
   );

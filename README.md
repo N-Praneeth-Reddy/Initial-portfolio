@@ -48,9 +48,9 @@ Set a sender from your verified domain. If email delivery is unavailable, the fo
 
 ## Resume Link
 
-Set `NEXT_PUBLIC_RESUME_URL` to a hosted PDF URL, or add your PDF at
-`public/resume.pdf` and set the variable to `/resume.pdf`. Without a URL,
-the hero links to the Experience section.
+The hero and navigation use the Google Drive résumé link in the site configuration.
+Set `NEXT_PUBLIC_RESUME_URL` to override it. To serve a local PDF, place it at
+`public/resume.pdf` and set the variable to `/resume.pdf`.
 
 ## Available Scripts
 

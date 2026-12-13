@@ -3,16 +3,19 @@
 export const skillCategories: SkillCategory[] = [
   {
     category: "AI agents and LLM workflows",
+    core: true,
     tasks: "Build multi-turn agents, manage conversation state, and connect models to tools and other agents.",
     skills: ["LangGraph", "LangChain", "MCP", "A2A", "Prompt engineering"],
   },
   {
     category: "Retrieval and document processing",
+    core: true,
     tasks: "Extract information from documents, build retrieval pipelines, and validate outputs against supporting evidence.",
     skills: ["RAG", "FAISS", "Qdrant", "Semantic search"],
   },
   {
     category: "Backend and APIs",
+    core: true,
     tasks: "Build REST APIs and backend services for AI workflows, including request validation and service integration.",
     skills: ["Python", "FastAPI", "Pydantic", "REST APIs", "Microservices"],
   },
