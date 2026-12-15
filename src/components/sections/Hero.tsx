@@ -1,47 +1,34 @@
-"use client";
-
-import dynamic from "next/dynamic";
-import { ArrowDownRight, ArrowUpRight } from "lucide-react";
-import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { ArrowDownRight, ArrowUpRight, MapPin } from "lucide-react";
 import { ProfileTerminal } from "@/components/sections/ProfileTerminal";
 import { Button } from "@/components/ui/Button";
 import { SITE_CONFIG } from "@/lib/constants";
 
-const NeuralBackground = dynamic(
-  () => import("@/components/three/NeuralBackground").then((module) => module.NeuralBackground),
-  { ssr: false }
-);
-
 export function Hero() {
-  const reducedMotion = useReducedMotion();
-
   return (
-    <section id="hero" className="relative isolate overflow-hidden px-5 pt-32 pb-16 sm:px-8 sm:pt-36 sm:pb-24">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,#252549,transparent_65%)]">
-        {!reducedMotion && <div className="absolute inset-0 opacity-20"><NeuralBackground /></div>}
-        <div className="hero-fade-bottom absolute inset-x-0 bottom-0 h-32" />
-      </div>
-
-      <div className="mx-auto grid w-full max-w-6xl items-center gap-9 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-12">
-        <div className="flex max-w-4xl flex-col items-start gap-5">
-          <p className="font-mono text-sm font-medium text-cyan-200">
-            {SITE_CONFIG.name} <span aria-hidden="true">·</span> {SITE_CONFIG.title}
+    <section id="hero" className="portfolio-hero relative isolate overflow-hidden">
+      <div className="section-container grid items-center gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-14">
+        <div className="min-w-0">
+          <p className="flex items-center gap-3 font-mono text-sm text-[var(--color-primary)]">
+            <span aria-hidden="true" className="h-px w-7 bg-current" />
+            {SITE_CONFIG.title}
           </p>
-          <h1 className="text-balance text-[clamp(2.4rem,4.6vw,4rem)] font-bold leading-[1.06] tracking-[-0.055em]">
+          <h1 className="portfolio-name mt-4">{SITE_CONFIG.name}</h1>
+          <p className="mt-5 max-w-md text-xl font-medium leading-snug sm:text-2xl">
             I build AI workflows and the backend services that run them.
-          </h1>
-          <p className="max-w-xl text-base text-[var(--color-text-muted)] sm:text-lg">{SITE_CONFIG.bio}</p>
-          <p className="text-sm text-[var(--color-text-muted)]">
-            Specialist Programmer at Infosys <span aria-hidden="true">·</span> {SITE_CONFIG.location}
           </p>
-          <div className="mt-2 flex flex-wrap gap-3">
-            <Button href="#skills" size="sm">
+          <p className="mt-4 max-w-lg text-[var(--color-text-muted)]">{SITE_CONFIG.bio}</p>
+
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Button href="#skills" size="sm" className="min-h-12 rounded-lg">
               What I do <ArrowDownRight size={18} aria-hidden="true" />
             </Button>
-            <Button href={SITE_CONFIG.resumeUrl} variant="ghost" size="sm" external>
-              View résumé <ArrowUpRight size={18} aria-hidden="true" />
+            <Button href={SITE_CONFIG.resumeUrl} variant="ghost" size="sm" external className="min-h-12 rounded-lg">
+              View r&eacute;sum&eacute; <ArrowUpRight size={18} aria-hidden="true" />
             </Button>
           </div>
+          <p className="mt-7 flex items-center gap-2 font-mono text-xs text-[var(--color-text-muted)]">
+            <MapPin size={14} aria-hidden="true" /> {SITE_CONFIG.location}
+          </p>
         </div>
         <ProfileTerminal />
       </div>

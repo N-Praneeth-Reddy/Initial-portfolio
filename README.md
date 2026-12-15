@@ -5,7 +5,7 @@ Personal portfolio for Praneeth N, an AI/ML Engineer focused on agentic AI, LLM 
 ## Highlights
 
 - Grouped skills and day-to-day tasks across AI, machine learning, backend engineering, and cloud delivery.
-- Subtle neural-network background built with Three.js and React Three Fiber.
+- Terminal-style profile with a CSS grid backdrop.
 - Anchor navigation, section reveals, and reduced-motion support.
 - Contact form powered by React Hook Form and the Resend API.
 

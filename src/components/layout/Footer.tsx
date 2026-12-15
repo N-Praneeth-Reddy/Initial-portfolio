@@ -13,8 +13,8 @@ export function Footer() {
   ];
 
   return (
-    <footer className="relative border-t border-white/[0.09] bg-[var(--color-surface)] py-16 px-8 md:px-14 xl:px-20">
-      <div className="max-w-screen-2xl mx-auto flex flex-col md:flex-row items-center justify-between gap-10">
+    <footer className="relative border-t border-white/[0.09] bg-[var(--color-surface)] py-10 px-6 sm:px-8">
+      <div className="max-w-[1120px] mx-auto flex flex-col md:flex-row items-center justify-between gap-10">
         {/* Brand */}
         <div className="flex flex-col items-center md:items-start gap-1">
           <span className="font-bold text-lg text-[var(--color-text)]">

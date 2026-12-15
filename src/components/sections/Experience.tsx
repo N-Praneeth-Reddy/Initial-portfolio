@@ -7,18 +7,18 @@ import { experiences } from "@/lib/data/experience";
 export function Experience() {
   return (
     <section id="experience" className="relative py-24 md:py-36">
-      <div className="section-container section-container--md">
+      <div className="section-container grid items-start gap-8 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-14">
         {/* Header */}
-        <FadeInView className="mb-16 text-center">
+        <FadeInView>
           <h2 className="section-heading">Experience</h2>
-          <p className="mx-auto mt-3 max-w-xl text-[var(--color-text-muted)]">
+          <p className="mt-4 max-w-sm text-[var(--color-text-muted)]">
             I graduated from SRM University in 2025 and work in Hyderabad. I&apos;m interested in
             building AI workflows that people can inspect and use in their day-to-day work.
           </p>
         </FadeInView>
 
         {/* Timeline */}
-        <div className="relative">
+        <div className="relative min-w-0">
           {/* Vertical line — hidden on mobile */}
           <div className="timeline-line hidden md:block" />
 

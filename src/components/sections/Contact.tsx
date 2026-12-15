@@ -4,7 +4,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useForm } from "react-hook-form";
 import { Send, Mail, Github, Linkedin, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
 import { FadeInView } from "@/components/animations/FadeInView";
-import { GlowEffect } from "@/components/ui/GlowEffect";
 import { SITE_CONFIG } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
@@ -95,17 +94,36 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="relative py-24 md:py-36 overflow-hidden">
-      <GlowEffect className="w-[600px] h-[600px] bottom-0 left-1/2 -translate-x-1/2" color="both" intensity="low" />
+    <section id="contact" className="relative overflow-hidden">
 
-      <div className="section-container section-container--narrow">
+      <div className="section-container grid items-start gap-8 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-14">
         {/* Header */}
-        <FadeInView className="contact-header text-center">
-          <h2 className="section-heading mb-3">Let&apos;s Build Something</h2>
-          <p className="text-[var(--color-text-muted)] max-w-lg mx-auto leading-relaxed">
+        <FadeInView>
+          <h2 className="section-heading mb-3">Get in touch</h2>
+          <p className="text-[var(--color-text-muted)] max-w-sm leading-relaxed">
             Open to AI engineering roles, freelance projects, and interesting collaborations.
             Drop a message and I&apos;ll get back to you.
           </p>
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            {socials.map(({ icon: Icon, label, href, color }) => (
+              <motion.a
+                key={label}
+                href={href}
+                target={label !== "Email" ? "_blank" : undefined}
+                rel="noopener noreferrer"
+                aria-label={label}
+                whileHover={{ scale: 1.12, y: -2 }}
+                whileTap={{ scale: 0.92 }}
+                className={cn(
+                  "flex min-h-11 items-center gap-2 rounded-lg border border-white/15 px-3 text-sm text-[var(--color-text-muted)] transition-colors",
+                  color
+                )}
+              >
+                <Icon size={17} aria-hidden="true" />
+                <span>{label}</span>
+              </motion.a>
+            ))}
+          </div>
         </FadeInView>
 
         {/* Contact card */}
@@ -221,27 +239,6 @@ export function Contact() {
           </div>
         </FadeInView>
 
-        {/* Social links */}
-        <FadeInView delay={0.2} className="contact-social flex flex-wrap items-center justify-center gap-x-10 gap-y-5">
-          {socials.map(({ icon: Icon, label, href, color }) => (
-            <motion.a
-              key={label}
-              href={href}
-              target={label !== "Email" ? "_blank" : undefined}
-              rel="noopener noreferrer"
-              aria-label={label}
-              whileHover={{ scale: 1.12, y: -2 }}
-              whileTap={{ scale: 0.92 }}
-              className={cn(
-                "flex items-center gap-2.5 text-[var(--color-text-muted)] text-base transition-colors duration-200",
-                color
-              )}
-            >
-              <Icon size={26} />
-              <span className="hidden sm:inline">{label}</span>
-            </motion.a>
-          ))}
-        </FadeInView>
       </div>
     </section>
   );

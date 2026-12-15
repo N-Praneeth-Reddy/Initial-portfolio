@@ -48,7 +48,7 @@ export function Button({
 
   const variantClasses = {
     primary: [
-      "bg-[var(--color-primary)] text-white font-medium",
+      "bg-[var(--color-primary)] text-[var(--color-background)] font-semibold",
       "hover:shadow-[0_0_24px_var(--color-primary-glow),0_0_48px_var(--color-primary-glow)]",
       "active:scale-[0.97]",
     ].join(" "),

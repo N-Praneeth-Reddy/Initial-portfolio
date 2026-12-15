@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useRef, useState } from "react";
 import { Linkedin, Menu, X } from "lucide-react";
@@ -20,7 +20,7 @@ export function Navbar() {
 
   return (
     <header
-      className="fixed inset-x-0 top-0 z-[900] border-b border-white/10 bg-[#080b14]/90 backdrop-blur-lg"
+      className="fixed inset-x-0 top-0 z-[900] border-b border-white/10 bg-[var(--color-background)]/92 backdrop-blur-lg"
       onKeyDown={(event) => {
         if (event.key === "Escape" && mobileOpen) {
           setMobileOpen(false);
@@ -28,9 +28,9 @@ export function Navbar() {
         }
       }}
     >
-      <div className="mx-auto flex min-h-[4.5rem] max-w-7xl items-center gap-2 px-5 sm:gap-6 sm:px-8">
+      <div className="mx-auto flex min-h-[4.5rem] max-w-[1200px] items-center gap-2 px-5 sm:gap-6 sm:px-8">
         <a href="#hero" className="flex shrink-0 items-center gap-3 font-semibold" onClick={() => setMobileOpen(false)}>
-          <span aria-hidden="true" className="grid size-9 place-items-center rounded-lg border border-white/15 bg-white/5 font-mono text-xs text-[var(--color-secondary)]">
+          <span aria-hidden="true" className="grid size-9 place-items-center rounded-lg border border-[var(--color-primary)]/35 bg-[var(--color-primary)]/10 font-mono text-xs text-[var(--color-primary)]">
             {SITE_CONFIG.initials}
           </span>
           {SITE_CONFIG.name}
