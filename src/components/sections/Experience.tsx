@@ -1,24 +1,25 @@
 "use client";
 import { motion } from "framer-motion";
-import { MapPin, Calendar, CheckCircle2 } from "lucide-react";
+import { MapPin, Calendar, CheckCircle2, GraduationCap } from "lucide-react";
 import { FadeInView } from "@/components/animations/FadeInView";
 import { experiences } from "@/lib/data/experience";
 
 export function Experience() {
   return (
     <section id="experience" className="relative py-24 md:py-36">
-      <div className="section-container grid items-start gap-8 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-14">
-        {/* Header */}
-        <FadeInView>
-          <h2 className="section-heading">Experience</h2>
-          <p className="mt-4 max-w-sm text-[var(--color-text-muted)]">
-            I graduated from SRM University in 2025 and work in Hyderabad. I&apos;m interested in
-            building AI workflows that people can inspect and use in their day-to-day work.
+      <div className="section-container">
+        <div className="mb-10">
+          <h2 className="section-heading">Experience &amp; Education</h2>
+          <p className="mt-3 max-w-2xl text-[var(--color-text-muted)]">
+            Professional experience and academic background.
           </p>
-        </FadeInView>
+        </div>
 
-        {/* Timeline */}
-        <div className="relative min-w-0">
+        <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(280px,0.65fr)] lg:gap-10">
+        {/* Experience timeline */}
+        <div>
+          <h3 className="mb-5 text-xl font-semibold">Experience</h3>
+          <div className="relative min-w-0">
           {/* Vertical line — hidden on mobile */}
           <div className="timeline-line hidden md:block" />
 
@@ -99,6 +100,34 @@ export function Experience() {
               );
             })}
           </div>
+        </div>
+        </div>
+
+        <FadeInView delay={0.1}>
+          <aside className="glass rounded-2xl p-6 sm:p-7" aria-labelledby="education-heading">
+            <div className="mb-5 flex items-center gap-3">
+              <span className="grid size-11 place-items-center rounded-lg border border-[var(--color-primary)]/20 bg-[var(--color-primary)]/10 text-[var(--color-primary)]">
+                <GraduationCap size={21} aria-hidden="true" />
+              </span>
+              <h3 id="education-heading" className="text-xl font-semibold">Education</h3>
+            </div>
+            <h4 className="text-lg font-semibold leading-snug">
+              SRM Institute of Science and Technology
+            </h4>
+            <p className="mt-2 text-sm text-[var(--color-text-muted)]">
+              Bachelor of Technology in Computer Science and Engineering
+            </p>
+            <div className="mt-5 space-y-3 border-t border-white/10 pt-4 text-sm">
+              <p className="flex items-center gap-2 text-[var(--color-text-muted)]">
+                <Calendar size={15} aria-hidden="true" /> September 2021 – May 2025
+              </p>
+              <p className="flex items-center gap-2 text-[var(--color-text-muted)]">
+                <MapPin size={15} aria-hidden="true" /> Chennai, India
+              </p>
+              <p className="font-medium text-[var(--color-primary)]">CGPA 9.32 / 10</p>
+            </div>
+          </aside>
+        </FadeInView>
         </div>
       </div>
     </section>
