@@ -1,32 +1,37 @@
-﻿import type { SkillCategory } from "@/types";
+import type { SkillCategory } from "@/types";
 
 export const skillCategories: SkillCategory[] = [
   {
     category: "AI agents and LLM workflows",
     core: true,
-    tasks: "Build multi-turn agents, manage conversation state, and connect models to tools and other agents.",
-    skills: ["LangGraph", "LangChain", "MCP", "A2A", "Prompt engineering"],
+    tasks: "Build multi-turn agent workflows, connect models to tools, and trace and evaluate execution.",
+    skills: ["LangGraph", "LangChain", "AutoGen", "MCP", "A2A", "LangSmith", "Langfuse", "Galileo"],
   },
   {
-    category: "Retrieval and document processing",
+    category: "Retrieval and knowledge systems",
     core: true,
-    tasks: "Extract information from documents, build retrieval pipelines, and validate outputs against supporting evidence.",
-    skills: ["RAG", "FAISS", "Qdrant", "Semantic search"],
+    tasks: "Build document question-answering pipelines with vector search, metadata lookup, and knowledge graph context.",
+    skills: ["RAG", "FAISS", "Chroma", "Neo4j", "PostgreSQL"],
   },
   {
     category: "Backend and APIs",
     core: true,
-    tasks: "Build REST APIs and backend services for AI workflows, including request validation and service integration.",
-    skills: ["Python", "FastAPI", "Pydantic", "REST APIs", "Microservices"],
+    tasks: "Develop services for AI workflows with schema validation and secure access controls.",
+    skills: ["Python", "FastAPI", "Node.js", "Pydantic", "REST APIs", "OAuth", "IAM"],
   },
   {
-    category: "Applied machine learning",
-    tasks: "Prepare datasets, handle class imbalance, and train and evaluate models for classification and computer vision.",
-    skills: ["Scikit-learn", "TensorFlow", "OpenCV", "SQL"],
+    category: "Transformers and fine-tuning",
+    tasks: "Run supervised instruction fine-tuning with parameter-efficient adapters and compare model outputs on held-out prompts.",
+    skills: ["Transformers", "PyTorch", "Gemma 3 1B", "SFT", "LoRA", "PEFT", "LLM evaluation"],
   },
   {
     category: "Cloud and delivery",
-    tasks: "Deploy AI services on AWS and work with version control and CI/CD for application delivery.",
-    skills: ["AWS", "Git", "CI/CD", "MLOps", "LLMOps"],
+    tasks: "Provision, containerize, and deploy AI services through automated delivery workflows.",
+    skills: ["AWS", "Terraform", "Docker", "Kubernetes", "CI/CD"],
+  },
+  {
+    category: "Applied machine learning",
+    tasks: "Prepare features, handle class imbalance, and benchmark supervised models.",
+    skills: ["Scikit-learn", "TensorFlow", "PCA", "SMOTEENN", "SQL"],
   },
 ];
